@@ -20,6 +20,12 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Causyn.Api\Causyn.Api.csproj" />
+    <ProjectReference Include="..\Causyn.Engine\Causyn.Engine.csproj" />
+    <ProjectReference Include="..\Causyn.Review\Causyn.Review.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\Causyn.Engine\Examples\orders.json" Link="Examples\orders.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

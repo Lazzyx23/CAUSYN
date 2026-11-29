@@ -35,9 +35,9 @@ These are explanations of **potential impact within the recorded map**. A path i
 
 Read the [CAUSYN engine blueprint](docs/engine/README.md) for the proposed data contract, traversal algorithm, host boundaries, and milestone acceptance tests.
 
-The engine is the next milestone. Today the repository contains a [.NET 10 API starter](Causyn.Api/Program.cs) and [resource identifier tests](Causyn.Tests/ResourceIdRulesTests.cs). The identifier rule currently lives in the test project. There is no callable impact engine, import endpoint, database integration, or browser UI yet.
+The in-memory engine is available as the standalone [`Causyn.Engine`](Causyn.Engine/README.md) library. It reads an authored map and explains impact without starting the [.NET 10 API host](Causyn.Api/Program.cs). Try the packaged Orders example from a console project. Import endpoints, persistent snapshots, and a browser UI are still planned.
 
-1. **Prove the core in memory.** Validate one map and reproduce the payment-provider example from a plain .NET caller. Check cycles, optional edges, missing targets, and result limits.
+1. **Pilot the in-memory core.** Use one real map from a plain .NET caller and see whether the explanations change a developer's test or review plan.
 2. **Expose the same behavior over HTTP.** The API should translate requests and results; it should not implement a second set of traversal rules.
 3. **Persist immutable snapshots.** Verify repeat imports, conflicts, and export against persistent storage. Neo4j is the proposed store, not a prerequisite for testing the engine.
 
@@ -50,6 +50,6 @@ dotnet test Causyn.slnx
 dotnet run --project Causyn.Api/Causyn.Api.csproj --launch-profile https
 ```
 
-The first command builds and runs the identifier tests. The second starts the API host; in Development, its OpenAPI document is available at `https://localhost:7025/openapi/v1.json`. The dependency example above describes the intended engine behavior, not a live endpoint.
+The first command builds and runs the solution tests. The second starts the API host; in Development, its OpenAPI document is available at `https://localhost:7025/openapi/v1.json`. Impact analysis is available through the library; the host does not expose it yet.
 
 *“No change stands alone; every choice reshapes what follows.”*

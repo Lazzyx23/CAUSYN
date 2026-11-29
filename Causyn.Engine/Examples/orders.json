@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "datasetId": "orders-example",
+  "resources": [
+    { "id": "post-orders", "name": "POST /roder", "kind": "endpoint", "owner": "commerce", "description": "Creates an order." },
+    { "id": "orders-controller", "name": "OrdersController", "kind": "controller", "owner": "commerce" },
+    { "id": "order-service-contract", "name": "IOrderService", "kind": "interface", "owner": "commerce" },
+    { "id": "order-service", "name": "OrderService", "kind": "service", "owner": "commerce" },
+    { "id": "create-order-request", "name": "CreateOrderRequest", "kind": "dto", "owner": "commerce" },
+    { "id": "order-response", "name": "OrderResponse", "kind": "dto", "owner": "commerce" },
+    { "id": "orders-context", "name": "OrdersDbContext", "kind": "db-context", "owner": "commerce" },
+    { "id": "orders-db", "name": "Orders database", "kind": "database", "owner": "commerce" },
+    { "id": "orders-table", "name": "orders", "kind": "table", "owner": "commerce" },
+    { "id": "add-orders-migration", "name": "20261127090000_AddOrders", "kind": "migration", "owner": "commerce", "description": "Creates the orders table." }
+  ],
+  "dependencies": [
+    { "from": "post-orders", "to": "orders-controller", "kind": "handled-by", "required": true, "source": "Controllers/OrdersController.cs", "lastVerifiedAt": "2026-11-27T09:00:00Z" },
+    { "from": "orders-controller", "to": "order-service-contract", "kind": "calls", "required": true, "source": "Controllers/OrdersController.cs", "lastVerifiedAt": "2026-11-27T09:00:00Z" },
+    { "from": "order-service-contract", "to": "order-service", "kind": "configured-binding", "required": true, "source": "Program.cs", "lastVerifiedAt": "2026-11-27T09:00:00Z" },
+    { "from": "post-orders", "to": "create-order-request", "kind": "accepts", "required": true, "source": "Controllers/OrdersController.cs", "lastVerifiedAt": "2026-11-27T09:00:00Z" },
+    { "from": "post-orders", "to": "order-response", "kind": "returns", "required": true, "source": "Controllers/OrdersController.cs", "lastVerifiedAt": "2026-11-27T09:00:00Z" },
+    { "from": "order-service", "to": "orders-context", "kind": "uses", "required": true, "source": "Services/OrderService.cs", "lastVerifiedAt": "2026-11-27T09:00:00Z" },
+    { "from": "orders-context", "to": "orders-db", "kind": "connects-to", "required": true, "source": "Program.cs", "lastVerifiedAt": "2026-11-27T09:00:00Z" },
+    { "from": "orders-context", "to": "orders-table", "kind": "reads-writes", "required": true, "source": "Data/OrdersDbContext.cs", "lastVerifiedAt": "2026-11-27T09:00:00Z" },
+    { "from": "add-orders-migration", "to": "orders-table", "kind": "modifies-schema", "required": true, "source": "Migrations/20261127090000_AddOrders.cs", "lastVerifiedAt": "2026-11-27T09:00:00Z" }
+  ]
+}

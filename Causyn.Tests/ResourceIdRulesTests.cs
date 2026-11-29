@@ -1,7 +1,5 @@
-using Causyn.Tests.Domain;
-using System;
-using System.Collections.Generic;
-using System.Text;
+using System.Text.Json;
+using Causyn.Engine;
 
 namespace Causyn.Tests;
 
@@ -12,6 +10,7 @@ public class ResourceIdRulesTests
     [InlineData("orders-db", true)]
     [InlineData("service2", true)]
     [InlineData("order_db", true)]
+    [InlineData("Orders_DB", true)]
     [InlineData("2checkout", false)]
     [InlineData("orders db", false)]
     [InlineData("checkout!", false)]
@@ -20,7 +19,7 @@ public class ResourceIdRulesTests
     public void IsValid_ReturnsExpectedResult(string? id, bool expected)
     {
         // Act
-        bool result = ResourceIdRules.IsValid(id);
+        bool result = LoadWithResourceId(id).Status == MapLoadStatus.Success;
         // Assert
         Assert.Equal(expected, result);
     }
@@ -31,7 +30,7 @@ public class ResourceIdRulesTests
         // Arrange
         string id = new string('a', 64);
         // Act
-        bool actual = ResourceIdRules.IsValid(id);
+        bool actual = LoadWithResourceId(id).Status == MapLoadStatus.Success;
         // Assert
         Assert.True(actual);
     }
@@ -42,6 +41,15 @@ public class ResourceIdRulesTests
         // Arrange
         string id = new string('a', 65);
         
-        Assert.False(ResourceIdRules.IsValid(id));
+        Assert.Equal(MapIssueCode.InvalidIdentifier, LoadWithResourceId(id).Issue?.Code);
     }
+
+    private static MapLoadResult LoadWithResourceId(string? id) =>
+        DependencyMapReader.Load(JsonSerializer.SerializeToUtf8Bytes(new
+        {
+            schemaVersion = 1,
+            datasetId = "test",
+            resources = new[] { new { id, name = "Orders", kind = "service", owner = "commerce" } },
+            dependencies = Array.Empty<object>()
+        }));
 }

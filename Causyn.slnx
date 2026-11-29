@@ -1,4 +1,6 @@
 <Solution>
   <Project Path="Causyn.Api/Causyn.Api.csproj" />
+  <Project Path="Causyn.Engine/Causyn.Engine.csproj" />
+  <Project Path="Causyn.Review/Causyn.Review.csproj" />
   <Project Path="Causyn.Tests/Causyn.Tests.csproj" />
 </Solution>
